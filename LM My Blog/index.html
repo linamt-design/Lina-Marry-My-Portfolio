@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina Marry | My Portfolio</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff8fc;
+            color: #2d233a;
+            line-height: 1.6;
+        }
+
+        /* BANNER PRINCIPAL */
+        .banner-principal {
+            width: 100%;
+            background-color: #ff69b4;
+            line-height: 0;
+        }
+        .banner-principal img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        nav {
+            background-color: #6c2bd9;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(108, 43, 217, 0.25);
+            flex-wrap: wrap;
+        }
+        nav .mini-logo {
+            height: 36px;
+            width: 36px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+        nav a:hover {
+            background-color: #ffde59;
+            color: #2d233a;
+        }
+
+        .contenedor {
+            max-width: 1140px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        /* SECCIÓN WELCOME */
+        .welcome-box {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            border-left: 6px solid #48d1cc;
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .welcome-box img {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 5px solid #ffde59;
+            margin: auto;
+        }
+        .welcome-texto {
+            flex: 1;
+            min-width: 260px;
+        }
+        .welcome-texto h2 {
+            color: #6c2bd9;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.9em;
+        }
+        .welcome-texto p {
+            margin: 0 0 12px;
+            color: #444;
+        }
+
+        /* SECCIONES DE GALERÍA */
+        .titulo-seccion {
+            text-align: center;
+            margin-top: 55px;
+            margin-bottom: 8px;
+            color: #6c2bd9;
+            font-size: 1.9em;
+        }
+        .subtitulo-seccion {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .separador {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #48d1cc, #ec4899, transparent);
+            margin: 60px 0;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .tarjeta {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border-top: 5px solid #6c2bd9;
+            box-shadow: 0 6px 16px rgba(108, 43, 217, 0.08);
+            transition: transform 0.25s;
+            cursor: pointer;
+        }
+        .tarjeta.estilo-lione {
+            border-top-color: #ffde59;
+        }
+        .tarjeta.estilo-3d {
+            border-top-color: #48d1cc;
+        }
+        .tarjeta.estilo-moda {
+            border-top-color: #ec4899;
+        }
+        .tarjeta:hover {
+            transform: translateY(-6px);
+        }
+        .tarjeta img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+        .tarjeta-info {
+            padding: 18px;
+        }
+        .tarjeta-info h3 {
+            margin: 0 0 6px;
+            color: #2d233a;
+            font-size: 1.1em;
+        }
+        .tarjeta-info p {
+            margin: 0;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        /* VISOR AMPLIADO */
+        .visor {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(20, 10, 35, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .visor img {
+            max-width: 90%;
+            max-height: 88vh;
+            border-radius: 10px;
+        }
+        .cerrar-visor {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #ffde59;
+            font-size: 42px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: linear-gradient(135deg, #4c1d95, #6c2bd9);
+            color: #f3e8ff;
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 70px;
+        }
+        footer h3 {
+            color: #ffde59;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        .redes {
+            margin: 20px 0;
+        }
+        .redes a {
+            background-color: #48d1cc;
+            color: #2d233a;
+            text-decoration: none;
+            margin: 6px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .redes a:hover {
+            background-color: #ffde59;
+            transform: scale(1.05);
+        }
+        .correos {
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        .correos a {
+            color: #ffde59;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .correos a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="banner-principal">
+        <img src="img/bannerrosa.png" alt="Lina Marry - My Portfolio">
+    </header>
+
+    <nav>
+        <img src="img/logo.png" alt="LM Logo" class="mini-logo">
+        <a href="#welcome">Welcome</a>
+        <a href="#linix-art">Linix Art Gallery</a>
+        <a href="#lione">Lione Collection</a>
+        <a href="#render3d">3D Render</a>
+        <a href="#fashion">Fashion Editions</a>
+        <a href="#contact">Contact Me</a>
+    </nav>
+
+    <div class="contenedor">
+        <!-- WELCOME -->
+        <section class="welcome-box" id="welcome">
+            <img src="img/perfil.jpg" alt="Lina Mercedes Terrero">
+            <div class="welcome-texto">
+                <h2>Welcome! I'm Lina Mercedes Terrero</h2>
+                <p>I am an advertising professional, digital illustrator, and visual content creator from the Dominican Republic, passionate about creative communication, brand storytelling, and visual design.</p>
+                <p>My work brings together multiple creative disciplines: digital illustration and children's book art through <strong>Linix Art Gallery</strong>, custom product branding for <strong>Lione Collection</strong>, 3D architectural product visualization, and fashion editorial photography & retouching.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: LINIX ART GALLERY -->
+        <h2 class="titulo-seccion" id="linix-art">Linix Art Gallery</h2>
+        <p class="subtitulo-seccion">Digital illustration, pop art color studies, Procreate portraits, and mixed-media composites (click any artwork to enlarge).</p>
+
+        <div class="galeria">
+            <div class="tarjeta" onclick="abrirVisor('img/arte1.jpg')">
+                <img src="img/arte1.jpg" alt="Illustrated Self-Portrait">
+                <div class="tarjeta-info">
+                    <h3>Illustrated Self-Portrait</h3>
+                    <p>Digital line art portrait featuring custom warm color palettes and signature branding.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte2.jpg')">
+                <img src="img/arte2.jpg" alt="Expressive Portrait">
+                <div class="tarjeta-info">
+                    <h3>Contemporary Portrait</h3>
+                    <p>Digital character study highlighting skin shading and rich crimson-violet background textures.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte3.jpg')">
+                <img src="img/arte3.jpg" alt="Procreate Process">
+                <div class="tarjeta-info">
+                    <h3>Procreate Portrait Study</h3>
+                    <p>Detailed digital painting created on iPad with Apple Pencil focusing on soft lighting.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte4.jpg')">
+                <img src="img/arte4.jpg" alt="Urban Character Mockup">
+                <div class="tarjeta-info">
+                    <h3>Urban Style Illustration</h3>
+                    <p>Full-body character illustration presented in a clean digital mobile mockup.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte5.jpg')">
+                <img src="img/arte5.jpg" alt="Pop Art Grid">
+                <div class="tarjeta-info">
+                    <h3>Pop Art Color Series</h3>
+                    <p>Nine-panel chromatic exploration inspired by classic pop art aesthetics.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte6.jpg')">
+                <img src="img/arte6.jpg" alt="Framed Artworks">
+                <div class="tarjeta-info">
+                    <h3>Framed Digital Portraits</h3>
+                    <p>Fashion-inspired character illustrations showcased in interior frame mockups.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte7.jpg')">
+                <img src="img/arte7.jpg" alt="Tropical Botanical Illustration">
+                <div class="tarjeta-info">
+                    <h3>Tropical Botanical Art</h3>
+                    <p>Vibrant Caribbean fruit composition highlighting light reflections and natural textures.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte8.jpg')">
+                <img src="img/arte8.jpg" alt="Beach Illustration">
+                <div class="tarjeta-info">
+                    <h3>Summer Vibes Illustration</h3>
+                    <p>Mixed-media beach scene combining digital character painting with atmospheric bokeh.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte9.jpg')">
+                <img src="img/arte9.jpg" alt="2D Photo Composite 1">
+                <div class="tarjeta-info">
+                    <h3>2D & Reality Composite I</h3>
+                    <p>Creative integration of 2D animated character art onto real-life photography.</p>
+                </div>
+            </div>
+            <div class="tarjeta" onclick="abrirVisor('img/arte10.jpg')">
+                <img src="img/arte10.jpg" alt="2D Photo Composite 2">
+                <div class="tarjeta-info">
+                    <h3>2D & Reality Composite II</h3>
+                    <p>Lighting, shadow, and perspective matching between illustration and live photography.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="separador">
+
+        <!-- SECCIÓN 2: LIONE COLLECTION -->
+        <h2 class="titulo-seccion" id="lione">Lione Collection</h2>
+        <p class="subtitulo-seccion">Brand identity, product photography, social media graphics, and custom jewelry packaging.</p>
+
+        <div class="galeria">
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/Fotodeportada.jpg')">
+                <img src="img/Fotodeportada.jpg" alt="Ice Cream Earrings Display">
+                <div class="tarjeta-info">
+                    <h3>Sweet Collection — Product Styling</h3>
+                    <p>Vibrant color-blocked product photography showcasing handmade novelty earrings.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione1.jpg')">
+                <img src="img/lione1.jpg" alt="Available Colors Catalog">
+                <div class="tarjeta-info">
+                    <h3>Custom Photo Moon Keychains</h3>
+                    <p>Commercial grid layout displaying metallic finish variants and personalized photo charms.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione2.jpg')">
+                <img src="img/lione2.jpg" alt="Gift Packaging Campaign">
+                <div class="tarjeta-info">
+                    <h3>Gift Packaging & Copywriting</h3>
+                    <p>Promotional social media graphic combining hand-held product photography and brand messaging.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione3.jpg')">
+                <img src="img/lione3.jpg" alt="Themed Edition">
+                <div class="tarjeta-info">
+                    <h3>Character Edition Charm</h3>
+                    <p>Custom presentation box photography enhanced with playful digital framing.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione4.jpg')">
+                <img src="img/lione4.jpg" alt="Photo Charms Scrapbook">
+                <div class="tarjeta-info">
+                    <h3>Photo Charms — Scrapbook Design</h3>
+                    <p>Outdoor bracelet photography paired with vibrant sticker-style graphic elements.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione5.jpg')">
+                <img src="img/lione5.jpg" alt="Geometric Frame Edition">
+                <div class="tarjeta-info">
+                    <h3>Pop Culture Charm Bracelet</h3>
+                    <p>Pastel geometric framing designed to highlight detailed custom charms.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione6.jpg')">
+                <img src="img/lione6.jpg" alt="Handmade Necklaces Display">
+                <div class="tarjeta-info">
+                    <h3>Artisanal Necklace Collection</h3>
+                    <p>Multi-piece bust display set against a scenic backdrop to accentuate color contrast.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-lione" onclick="abrirVisor('img/lione7.jpg')">
+                <img src="img/lione7.jpg" alt="Dreamcatcher Keychains">
+                <div class="tarjeta-info">
+                    <h3>Dreamcatcher Keychains</h3>
+                    <p>Flat-lay product photography utilizing natural coral textures and rich teal tones.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="separador">
+
+        <!-- SECCIÓN 3: 3D RENDER -->
+        <h2 class="titulo-seccion" id="render3d">3D Render & Commercial Catalog</h2>
+        <p class="subtitulo-seccion">Architectural product visualization and technical catalog layouts created for Ferretería Éxito.</p>
+
+        <div class="galeria">
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre1.jpg')">
+                <img src="img/ferre1.jpg" alt="Poolside Exterior Render">
+                <div class="tarjeta-info">
+                    <h3>Poolside Exterior — Java Ext Gris</h3>
+                    <p>3D outdoor visualization showcasing anti-slip 45x45 stone-textured flooring.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre2.jpg')">
+                <img src="img/ferre2.jpg" alt="Faucet Catalog">
+                <div class="tarjeta-info">
+                    <h3>Hardware Catalog — Ref. JL-0014</h3>
+                    <p>Commercial product layout with lighting retouching, color blocking, and spec labeling.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre3.jpg')">
+                <img src="img/ferre3.jpg" alt="Contemporary Living Room">
+                <div class="tarjeta-info">
+                    <h3>Contemporary Living Room — MAX0023</h3>
+                    <p>Interior 3D rendering highlighting glossy Spanish marble porcelain tiles.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre4.jpg')">
+                <img src="img/ferre4.jpg" alt="Minimalist Lounge">
+                <div class="tarjeta-info">
+                    <h3>Minimalist Lounge — Ref. ADI0018</h3>
+                    <p>Daylit interior scene combining white veined porcelain, wood accents, and warm furnishings.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre5.jpg')">
+                <img src="img/ferre5.jpg" alt="Modern Terrazzo Bathroom">
+                <div class="tarjeta-info">
+                    <h3>Modern Bathroom — Terrazzo OB001</h3>
+                    <p>Full 3D bathroom modeling showcasing bold terrazzo-patterned porcelain surfaces.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre6.jpg')">
+                <img src="img/ferre6.jpg" alt="Matte Stone Cladding">
+                <div class="tarjeta-info">
+                    <h3>Matte Stone Cladding — Ref. 30613</h3>
+                    <p>Architectural bathroom visualization paired with corporate catalog framing.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-3d" onclick="abrirVisor('img/ferre7.jpg')">
+                <img src="img/ferre7.jpg" alt="Feature Wall Layout">
+                <div class="tarjeta-info">
+                    <h3>Feature Wall Layout — Ref. P601203</h3>
+                    <p>3D living area presentation displaying 60x120 gold-veined tile pattern continuity.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="separador">
+
+        <!-- SECCIÓN 4: FASHION EDITIONS -->
+        <h2 class="titulo-seccion" id="fashion">Fashion Editions</h2>
+        <p class="subtitulo-seccion">Editorial fashion photography, styling direction, and digital retouching for Dorka Toribio Atelier.</p>
+
+        <div class="galeria">
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda.jpg')">
+                <img src="img/moda.jpg" alt="Bridal Couture">
+                <div class="tarjeta-info">
+                    <h3>Bridal Couture — Beaded Gown</h3>
+                    <p>Event photography curation and multi-panel editorial layout for social media.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda1.jpg')">
+                <img src="img/moda1.jpg" alt="Organza and Pearls Detail">
+                <div class="tarjeta-info">
+                    <h3>Textures & Accessories — Organza & Pearls</h3>
+                    <p>Low-angle detail photography highlighting sheer embroidery and beaded handbags.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda2.JPG')">
+                <img src="img/moda2.JPG" alt="Behind the Scenes I">
+                <div class="tarjeta-info">
+                    <h3>Behind the Scenes — Studio Setup I</h3>
+                    <p>On-set styling and mannequin composition inside the atelier.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda3.JPG')">
+                <img src="img/moda3.JPG" alt="Behind the Scenes II">
+                <div class="tarjeta-info">
+                    <h3>Behind the Scenes — Studio Setup II</h3>
+                    <p>Framing and lighting adjustments for boutique product photography.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda4.JPG')">
+                <img src="img/moda4.JPG" alt="Behind the Scenes III">
+                <div class="tarjeta-info">
+                    <h3>Behind the Scenes — Creative Direction</h3>
+                    <p>Hands-on styling and visual merchandising preparation before capture.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda5.jpg')">
+                <img src="img/moda5.jpg" alt="Holiday Floral Edition">
+                <div class="tarjeta-info">
+                    <h3>Holiday Collection — Floral Edition</h3>
+                    <p>Boutique photography paired with custom seasonal graphic framing.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda6.jpg')">
+                <img src="img/moda6.jpg" alt="Mustard Tailoring">
+                <div class="tarjeta-info">
+                    <h3>Executive Tailoring — Mustard Set</h3>
+                    <p>Garment styling and color-matched digital framing for brand promotion.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda7.jpg')">
+                <img src="img/moda7.jpg" alt="Resort Urban Composite">
+                <div class="tarjeta-info">
+                    <h3>Resort Line — Urban Composite</h3>
+                    <p>Background replacement and lighting integration for seasonal resort wear.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda8.jpg')">
+                <img src="img/moda8.jpg" alt="Magenta Satin Gown">
+                <div class="tarjeta-info">
+                    <h3>Haute Couture — Magenta Satin Gown</h3>
+                    <p>Studio capture emphasizing fabric drape, silhouette, and atelier branding.</p>
+                </div>
+            </div>
+            <div class="tarjeta estilo-moda" onclick="abrirVisor('img/moda9.jpg')">
+                <img src="img/moda9.jpg" alt="3D Floral Applique">
+                <div class="tarjeta-info">
+                    <h3>Event Editorial — 3D Floral Appliqué</h3>
+                    <p>Multi-angle showcase highlighting intricate couture craftsmanship.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h3>Let's Connect!</h3>
+        <div class="redes">
+            <a href="https://do.linkedin.com/in/lina-mercedes-terrero-07b4aa16b" target="_blank">LinkedIn</a>
+            <a href="https://www.instagram.com/linixartgallery/" target="_blank">Instagram — Linix Art Gallery</a>
+            <a href="https://www.instagram.com/lione.collection/" target="_blank">Instagram — Lione Collection</a>
+        </div>
+        <div class="correos">
+            <a href="mailto:linixartgallery@gmail.com">linixartgallery@gmail.com</a> |
+            <a href="mailto:lione.collection@gmail.com">lione.collection@gmail.com</a>
+        </div>
+        <p>© 2026 Lina Mercedes Terrero (Lina Marry) — All Rights Reserved</p>
+    </footer>
+
+    <div id="visorModal" class="visor" onclick="cerrarVisor()">
+        <span class="cerrar-visor">&times;</span>
+        <img id="imagenAmpliada" src="" alt="Preview">
+    </div>
+
+    <script>
+        function abrirVisor(rutaImagen) {
+            document.getElementById('imagenAmpliada').src = rutaImagen;
+            document.getElementById('visorModal').style.display = 'flex';
+        }
+        function cerrarVisor() {
+            document.getElementById('visorModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
